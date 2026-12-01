@@ -99,6 +99,25 @@ it actually didn't shit the bed. I still carefully check over its results more
 so than I would with e.g. Opus, of course, but I have been truly surprised by
 what it's been able to pull off if you just let it sloth-crawl its way through.
 
+### Update: Phi 4 Mini
+
+I did a bit more research the past couple of days looking for a faster local
+model that I can use for the tiny text generation (labeling, categorization,
+etc.) tasks that `omp` peppers throughout sessions. I was getting 16-20tps out
+of `ornith-1.5-9b`, which was passable, but I've been thinking it's overpowered
+for this kind of work; it's more for agentic work where you're chatting with it
+directly, or there are a handful of decisions to be made, etc., and has too much
+weight to throw around for these tiny prompts to get answered quickly. After a
+bit of trial and error, I have been having a good experience using a
+quantization of Microsoft's Phi 4 Mini model,
+[lmstudio-community/phi-4-mini-instruct-gguf][].
+
+I haven't seen any weird naming mistakes for sessions or bash calls (like I have
+on occasion with `ornith`), and this sumbish is cranking out text at 28-32tps!
+It's fast enough that I don't even _think_ about it anymore, whereas with other
+models, things would take a few seconds to snap into place and it felt just the
+tiniest bit... janky.
+
 ## That's it
 
 I've got plenty more to share about my harness and how I work with agents, the
@@ -110,6 +129,7 @@ these pique your interest and you can take advantage of them in your setup, too.
 [baai/bge-reranker-v2-m3]: https://huggingface.co/BAAI/bge-reranker-v2-m3
 [liquidai/d1-omni-2b]: https://huggingface.co/LiquidAI/d1-Omni-2B
 [lm studio]: https://lmstudio.ai
+[lmstudio-community/phi-4-mini-instruct-gguf]: https://huggingface.co/lmstudio/community/Phi-4-mini-instruct-GGUF
 [oh-my-pi]: https://github.com/can1357/oh-my-pi
 [ornith-ai/ornith-1.5-9b]: https://huggingface.co/ornith-ai/Ornith-1.5-9B
 [prism-ml/ternary-bonsai-2-27b-gguf]: https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf
